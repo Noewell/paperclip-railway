@@ -6,6 +6,7 @@ FROM node:20-slim
 # Without it, agent runs fail with "no native root CA certificates found". (Node's own fetch is
 # unaffected because Node bundles its own CAs.)
 RUN apt-get update && apt-get install -y --no-install-recommends gosu ca-certificates && rm -rf /var/lib/apt/lists/*
+RUN npm install -g opencode-ai@latest
 
 # Create a non-root user (required: Claude CLI refuses --dangerously-skip-permissions as root)
 RUN groupadd -r paperclip && useradd -r -g paperclip -m -d /home/paperclip -s /bin/bash paperclip
